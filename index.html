@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Vendor Partner Portal — Mobily Infotech</title>
+  <meta name="description" content="Mobily Infotech vendor partner portal: open requirements and candidate submissions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- sign-in -->
+  <section id="gate" class="gate">
+    <div class="gate-art">
+      <a class="brand" href="/"><span class="mark">M</span><span>Mobily <b>Infotech</b><small>Vendor Partner Portal</small></span></a>
+      <div>
+        <h1>Submit great people to <span>great roles.</span></h1>
+        <p>Open requirements shared with our recruitment partners. Submit a profile in two minutes — it reaches our Talent Acquisition team straight away.</p>
+        <ul class="ticks"><li>Live requirements, updated by our HR team</li><li>One form per candidate, resume attached</li><li>Every profile reviewed by our team</li></ul>
+      </div>
+      <span class="small dim">© <span class="yr"></span> Mobily Infotech</span>
+    </div>
+    <form id="loginForm" class="gate-card" autocomplete="on">
+      <h2>Partner sign-in</h2>
+      <p class="muted">Use the user name and password Mobily Infotech gave your agency.</p>
+      <label>User name<input id="lu" autocomplete="username" autocapitalize="none" required></label>
+      <label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
+      <p class="msg" id="loginMsg" role="status"></p>
+      <button class="btn" type="submit">Sign in</button>
+    </form>
+  </section>
+
+  <!-- portal (after sign-in) -->
+  <div id="app" hidden>
+    <header class="top">
+      <div class="wrap nav">
+        <a class="brand" href="/"><span class="mark">M</span><span>Mobily <b>Infotech</b><small>Vendor Partner Portal</small></span></a>
+        <nav><a href="#jobs">Requirements</a><a href="#how">How it works</a><button id="out" class="pill" type="button">Sign out</button></nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Partner requirements</p>
+        <h1>Open requirements for <span>vendor partners</span></h1>
+        <p class="lead">Roles our HR team has opened for agencies. Pick a requirement, check the skills and submit your candidate with their resume.</p>
+        <div class="search">
+          <input id="q" type="search" placeholder="Search roles, skills or locations" aria-label="Search requirements">
+          <label class="agency">Your agency<input id="agency" maxlength="120" placeholder="Agency / vendor name"></label>
+        </div>
+      </div>
+    </section>
+
+    <main class="wrap">
+      <section id="jobs">
+        <div class="section-head"><h2>Open requirements</h2><span id="count" class="muted"></span></div>
+        <div id="status" class="status">Loading requirements…</div>
+        <div id="list" class="grid"></div>
+      </section>
+      <section id="how" class="how">
+        <h2>How it works</h2>
+        <ol>
+          <li>Choose a requirement and read the description and must-have skills.</li>
+          <li>Click <b>Submit candidate</b>, fill in the candidate's details and attach the resume (PDF or Word, up to 4 MB).</li>
+          <li>The profile lands directly with our Talent Acquisition team. Please make sure the candidate agreed to be submitted.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="foot"><div class="wrap foot-row"><span>© <span class="yr"></span> Mobily Infotech · Vendor partner portal (demo) connected to the MITRA recruitment system.</span></div></footer>
+  </div>
+
+  <dialog id="job">
+    <form method="dialog" class="x"><button aria-label="Close">✕</button></form>
+    <div id="jobBody"></div>
+  </dialog>
+
+  <dialog id="thanks" class="small">
+    <div class="thanks">
+      <div class="tick">✓</div>
+      <h2>Profile submitted</h2>
+      <p id="thanksMsg">Thank you — the candidate's profile has been submitted.</p>
+      <p class="muted" id="thanksJob"></p>
+      <form method="dialog"><button class="btn">Back to requirements</button></form>
+    </div>
+  </dialog>
+
+  <template id="applyTpl">
+    <form id="applyForm" class="apply" novalidate>
+      <h3>Submit a candidate</h3>
+      <input type="hidden" name="job_id">
+      <input type="text" name="hp_x7" class="hp" tabindex="-1" autocomplete="new-password" aria-hidden="true">
+      <label>Agency / vendor name *<input name="vendor_name" required maxlength="120"></label>
+      <label>Candidate full name *<input name="name" required maxlength="120"></label>
+      <div class="two">
+        <label>Candidate email *<input name="email" type="email" required maxlength="200"></label>
+        <label>Candidate mobile (with country code)<input name="phone" type="tel" maxlength="40" placeholder="+91 98765 43210"></label>
+      </div>
+      <label>Resume * <span class="muted">(PDF, DOC, DOCX, RTF or TXT · max 4 MB)</span>
+        <input name="resume" type="file" required accept=".pdf,.doc,.docx,.rtf,.txt"></label>
+      <label class="check"><input type="checkbox" name="whatsapp_ok" value="1"> The candidate agreed to be contacted on WhatsApp</label>
+      <label class="check"><input type="checkbox" name="consent" required> The candidate agreed to be submitted to Mobily Infotech for this role *</label>
+      <button class="btn" type="submit">Submit candidate</button>
+      <p class="msg" role="status"></p>
+    </form>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
